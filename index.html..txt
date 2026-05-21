@@ -1,0 +1,86 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Martinezbook World | Elite Literary Curation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #FAFAFA; color: #0F172A; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        .gold-text { color: #D4AF37; }
+        .bg-midnight { background-color: #0F172A; }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <nav class="p-6 flex justify-between items-center border-b border-gray-200">
+        <div class="flex items-center gap-2">
+            <!-- SVG Logo -->
+            <svg width="40" height="40" viewBox="0 0 50 50"><path d="M10 40L10 10L20 25L30 10L30 40" stroke="#D4AF37" stroke-width="3" fill="none"/></svg>
+            <h1 class="text-2xl font-bold">Martinezbook<span class="gold-text">World</span></h1>
+        </div>
+        <div class="space-x-6 font-semibold text-sm">
+            <a href="#library">Library</a>
+            <a href="#community">Community</a>
+            <a href="#submit" class="bg-midnight text-white px-6 py-2 rounded-full">Submit Manuscript</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="py-20 text-center">
+        <h2 class="text-6xl mb-4">Where Prose Meets Prestige.</h2>
+        <p class="text-gray-500 max-w-xl mx-auto">A curated ecosystem for the modern author. Visibility, critique, and literary excellence.</p>
+        <div class="mt-8 flex justify-center gap-8">
+            <div class="text-center"><span class="block text-3xl font-bold" id="liveActiveReaders">3,042</span><span class="text-xs uppercase tracking-widest">Active Readers</span></div>
+        </div>
+    </header>
+
+    <!-- Library (The Gallery) -->
+    <section id="library" class="max-w-6xl mx-auto p-10">
+        <h3 class="text-3xl mb-8">Curated Collection</h3>
+        <div id="bookRoomGrid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Books injected by JS -->
+        </div>
+    </section>
+
+    <!-- Community & Submission -->
+    <section class="bg-gray-100 py-20">
+        <div class="max-w-4xl mx-auto px-6">
+            <div id="chatMessageFlow" class="h-64 overflow-y-auto mb-8 bg-white p-6 rounded-xl border border-gray-200 shadow-inner">
+                <!-- Live discussion flow -->
+            </div>
+            <form id="submissionForm" action="https://api.web3forms.com/submit" method="POST" class="bg-white p-8 rounded-2xl shadow-lg">
+                <input type="hidden" name="access_key" value="YOUR_KEY_HERE">
+                <h3 class="text-2xl mb-6">Join Our Roster</h3>
+                <input type="text" name="name" placeholder="Author Name" class="w-full p-3 mb-4 border rounded">
+                <input type="email" name="email" placeholder="Email Address" class="w-full p-3 mb-4 border rounded">
+                <button type="submit" class="w-full bg-midnight text-white py-3 rounded hover:bg-gold-text">Request Review</button>
+            </form>
+        </div>
+    </section>
+
+    <script>
+        // 1. Live Reader Counter
+        setInterval(() => {
+            const count = Math.floor(Math.random() * (4200 - 3000) + 3000);
+            document.getElementById('liveActiveReaders').innerText = count.toLocaleString();
+        }, 5000);
+
+        // 2. Library Population (Admin Controlled)
+        const library = [
+            { title: "Shadows of Alkebulan", author: "Akindele Ayodele" },
+            { title: "The Sower's Problem", author: "Akindele Ayodele" }
+        ];
+        document.getElementById('bookRoomGrid').innerHTML = library.map(b => `
+            <div class="p-6 border border-gray-200 bg-white rounded-xl hover:border-gold-text transition-all">
+                <h4 class="text-xl font-bold mb-1">${b.title}</h4>
+                <p class="text-sm text-gray-500 mb-4">${b.author}</p>
+                <button class="w-full border py-2 text-sm font-bold">Read / Preview</button>
+            </div>
+        `).join('');
+    </script>
+</body>
+</html>
